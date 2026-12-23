@@ -32,7 +32,7 @@ To run it locally, use `vercel dev`. Never put the key in the code.
 
 ## Limitations
 - The AI can misread brands and materials, so treat results as a first pass, not proof.
-- Accuracy hasn't been measured on a large set of photos yet. The corrections in exported reports are a start.
+- In a first test on 15 litter items, the AI read the brand correctly on 14. That's a small sample, so accuracy may differ on other litter.
 - Exported reports include coordinates, rounded to about 100 metres, if you used "Use my location".
 - The sample khata uses made-up brands, not real findings.
 

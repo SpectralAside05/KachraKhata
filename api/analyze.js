@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
   }
 
   // Try the main model first, then fall back to others if it is busy or unavailable.
-  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"])];
+  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"])];
   let lastStatus = 0;
 
   for (let i = 0; i < models.length; i++) {
@@ -44,12 +44,15 @@ module.exports = async (req, res) => {
         const items = Array.isArray(parsed) ? parsed : parsed.items;
         return res.status(200).json({ items: Array.isArray(items) ? items.slice(0, 8) : [] });
       }
+      console.error(`${models[i]} answered with status ${r.status}`); // shows in Vercel > Logs
     } catch (e) {
+      console.error(`${models[i]} failed: ${e.message}`);
       lastStatus = lastStatus || 500;
     }
     if (i < models.length - 1) await sleep(700);
   }
 
+  if (lastStatus === 401 || lastStatus === 403) return res.status(500).json({ error: "The site's Gemini key isn't working. The owner needs to check it." });
   const msg = lastStatus === 429
     ? "The free AI quota is used up for the moment. Try again in a minute."
     : "The AI model is busy right now. Please try again in a minute.";

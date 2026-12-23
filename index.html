@@ -1,208 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KachraKhata – check litter on your street</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f4f3ee;--paper:#ffffff;--ink:#12201a;--rule:#e3e1d7;--red:#e4572e;--mute:#66706a;--ok:#1f7a4d;--warn:#b7791f;--soft:#ecf3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1411;--paper:#171f1b;--ink:#eaf1ec;--rule:#26322b;--red:#ff7a4d;--mute:#93a39a;--ok:#5fd08f;--warn:#e8b04a;--soft:#1d2822}}
-:root[data-theme="dark"]{--bg:#0e1411;--paper:#171f1b;--ink:#eaf1ec;--rule:#26322b;--red:#ff7a4d;--mute:#93a39a;--ok:#5fd08f;--warn:#e8b04a;--soft:#1d2822}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
-h1,h2{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0}
-h1{font-size:clamp(40px,8vw,72px);font-weight:800;letter-spacing:-.035em;line-height:1}
-h1 span{color:var(--red)}
-.tag{color:var(--mute);max-width:640px;margin:14px 0 8px;font-size:17px}
-.book{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
-.book h2{font-size:22px;font-weight:700;letter-spacing:-.015em;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:11px 14px;min-width:0}
-input[type=text]:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}
-button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--red);background:var(--red);color:#fff;border-radius:999px;padding:11px 20px;transition:transform .12s,opacity .12s}
-button:hover:not(:disabled){transform:translateY(-1px)}
-button.alt{background:transparent;color:var(--ink);border-color:var(--rule)}
-button:disabled{opacity:.4;cursor:not-allowed}
-#drop{border:2px dashed var(--red);border-radius:16px;padding:26px;text-align:center;background:var(--soft);cursor:pointer;flex:1 1 260px;font-weight:500}
-#preview{max-height:240px;max-width:100%;border-radius:14px;display:none;margin-top:14px}
-.stamp{display:inline-block;background:var(--soft);color:var(--red);padding:2px 10px;border-radius:999px;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:620px}
-th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);font-size:14px;vertical-align:middle}
-th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
-tbody tr:hover{background:var(--soft)}
-.bar{height:12px;background:linear-gradient(90deg,var(--red),#ffb347);min-width:4px;border-radius:999px}
-.lb{display:grid;grid-template-columns:140px 1fr 36px;gap:12px;align-items:center;margin:9px 0}
-.lb b{font-family:"JetBrains Mono",ui-monospace,monospace;text-align:right}
-.ok{color:var(--ok);font-weight:700}.no{color:var(--red);font-weight:700}.rv{color:var(--warn)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
-.kpi{background:var(--soft);border-radius:16px;padding:14px 16px;color:var(--mute);font-size:13px}
-.kpi b{font:700 32px "JetBrains Mono",ui-monospace,monospace;display:block;color:var(--ink);letter-spacing:-.03em}
-.note{color:var(--mute);font-size:13px;margin-top:10px}
-#status{margin-top:12px;display:block}
-body{font-size:17px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 22px}
-.step{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;font-weight:500}
-.step b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;align-items:center;justify-content:center;margin-right:10px}
-#drop{display:block;width:100%;padding:34px 20px;font-size:18px}
-#drop .big{font-size:42px}
-.big-btn{font-size:19px;padding:15px 30px}
-.rh{font-family:"Bricolage Grotesque","DM Sans",sans-serif;font-size:20px;margin:18px 0 8px}
-.rc{border-radius:16px;padding:14px 16px;margin:10px 0;border:1px solid var(--rule);border-left:6px solid var(--no-c,#e4572e);background:var(--soft)}
-.rc.g{border-left-color:var(--ok)}.rc.r{border-left-color:var(--red)}
-.rc .sub{color:var(--mute);font-size:15px;margin-top:2px}
-.rc .tip{margin-top:6px;font-weight:500}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KachraKhata: whose packet is this?</title>
+<meta name="description" content="Photograph litter. KachraKhata reads the brand and material, says whether it can be recycled, and keeps the count.">
+<meta name="theme-color" content="#0c0d0f">
+<meta property="og:title" content="KachraKhata">
+<meta property="og:description" content="Photograph litter, find the brand and keep the count.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kachrakhata.vercel.app/">
+<meta property="og:image" content="https://kachrakhata.vercel.app/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.kk_theme==="light")delete document.documentElement.dataset.theme}catch(e){}</script>
+<script src="app.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-<h1>Kachra<span>Khata</span></h1>
-<p class="tag">Take a photo of litter on your street. We tell you what it is, which company's packaging it is, and whether it can be recycled.</p>
-<p class="note">Built by <b>Aarush Jha</b></p>
+<a class="skip" href="#khata">Skip to your khata</a>
 
-<div class="steps"><div class="step"><b>1</b>Take a photo of litter</div><div class="step"><b>2</b>Tap “Check this litter”</div><div class="step"><b>3</b>See what it is and who made it</div></div>
+<header class="top wrap">
+  <a class="mark" href="#top" id="top"><img src="favicon.svg" alt="" width="34" height="34">KachraKhata</a>
+  <nav aria-label="Main">
+    <a href="#khata">Your khata</a>
+    <a href="#brands">Brands</a>
+    <a href="#about">How it works</a>
+    <button type="button" class="plain" id="theme">Light mode</button>
+  </nav>
+</header>
 
-<section class="book">
-<h2>Check some litter</h2>
-<label id="drop"><span class="big">📷</span><br>Tap here to take or choose a photo<input id="file" type="file" accept="image/*" hidden></label>
-<img id="preview" alt="Your litter photo">
-<div class="row" style="margin-top:16px">
-<input id="ward" type="text" placeholder="Where is this? (area or street name)" style="flex:1 1 220px">
-<button id="geo" class="alt" type="button">📍 Use my location</button>
-</div>
-<div class="row" style="margin-top:16px"><button id="go" class="big-btn" type="button" disabled>Check this litter</button></div>
-<div id="status" class="note"></div>
-<div id="result"></div>
+<main>
+<form class="hero wrap" id="form" novalidate>
+  <div class="pitch">
+    <h1>Whose packet is this?</h1>
+    <p class="lead">Take a photo of litter on your street. KachraKhata finds the brand, the material and whether it can be recycled, then keeps count for you.</p>
+
+    <label for="ward" class="lab">Where is it?</label>
+    <div class="where">
+      <input type="text" id="ward" maxlength="80" autocomplete="off" placeholder="Area or street">
+      <button type="button" class="plain" id="geo">Use my location</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="plain" id="pick">Choose photo</button>
+      <button type="submit" class="go" id="go">Check photo</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <ul id="result" aria-label="Found in this photo"></ul>
+  </div>
+
+  <div class="stage">
+    <input type="file" id="file" accept="image/*" class="vh" aria-label="Choose or take a photo" aria-describedby="fileHelp">
+    <label for="file" class="drop" id="drop">
+      <img id="preview" alt="The photo you chose" hidden>
+      <span id="dropText"><svg id="scene" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Example: a chips packet, a water bottle and a paper cup on a road, each marked with its brand and material">
+<rect width="720" height="600" fill="#4a4d52"/><g fill="#6b6f75"><circle cx="241" cy="310" r="0.9"/><circle cx="405" cy="490" r="0.9"/><circle cx="92" cy="68" r="0.9"/><circle cx="411" cy="562" r="1.3"/><circle cx="60" cy="227" r="1.8"/><circle cx="549" cy="368" r="1.3"/><circle cx="176" cy="108" r="1.3"/><circle cx="219" cy="26" r="1.8"/><circle cx="266" cy="278" r="0.9"/><circle cx="168" cy="317" r="1.3"/><circle cx="642" cy="381" r="0.9"/><circle cx="620" cy="345" r="1.8"/><circle cx="397" cy="518" r="0.9"/><circle cx="182" cy="253" r="1.3"/><circle cx="286" cy="91" r="1.8"/><circle cx="307" cy="7" r="1.3"/><circle cx="586" cy="319" r="1.8"/><circle cx="199" cy="423" r="1.3"/><circle cx="613" cy="295" r="1.3"/><circle cx="462" cy="165" r="0.9"/><circle cx="312" cy="265" r="0.9"/><circle cx="83" cy="47" r="1.3"/><circle cx="641" cy="287" r="1.8"/><circle cx="547" cy="482" r="1.8"/><circle cx="351" cy="148" r="1.8"/><circle cx="200" cy="68" r="1.3"/><circle cx="207" cy="451" r="1.3"/><circle cx="188" cy="364" r="1.3"/><circle cx="602" cy="328" r="1.8"/><circle cx="571" cy="203" r="1.3"/><circle cx="103" cy="63" r="1.8"/><circle cx="234" cy="284" r="1.8"/><circle cx="630" cy="243" r="0.9"/><circle cx="339" cy="181" r="1.3"/><circle cx="470" cy="26" r="0.9"/><circle cx="365" cy="84" r="1.3"/><circle cx="691" cy="334" r="0.9"/><circle cx="330" cy="295" r="1.3"/><circle cx="156" cy="420" r="1.8"/><circle cx="696" cy="79" r="1.3"/><circle cx="632" cy="196" r="1.3"/><circle cx="299" cy="139" r="1.3"/><circle cx="390" cy="162" r="1.3"/><circle cx="586" cy="9" r="1.3"/><circle cx="45" cy="465" r="0.9"/><circle cx="373" cy="371" r="1.3"/><circle cx="585" cy="99" r="1.3"/><circle cx="212" cy="434" r="0.9"/><circle cx="116" cy="60" r="0.9"/><circle cx="56" cy="172" r="1.8"/><circle cx="693" cy="153" r="1.8"/><circle cx="41" cy="559" r="1.3"/><circle cx="596" cy="255" r="1.3"/><circle cx="36" cy="125" r="1.8"/><circle cx="299" cy="419" r="1.8"/><circle cx="205" cy="489" r="0.9"/><circle cx="247" cy="449" r="1.3"/><circle cx="503" cy="37" r="0.9"/><circle cx="431" cy="454" r="0.9"/><circle cx="662" cy="438" r="0.9"/><circle cx="510" cy="192" r="0.9"/><circle cx="37" cy="260" r="1.3"/><circle cx="248" cy="538" r="0.9"/><circle cx="237" cy="427" r="1.3"/><circle cx="145" cy="332" r="0.9"/><circle cx="322" cy="578" r="0.9"/><circle cx="583" cy="412" r="1.8"/><circle cx="669" cy="41" r="1.3"/><circle cx="396" cy="95" r="1.3"/><circle cx="215" cy="586" r="0.9"/><circle cx="344" cy="303" r="1.8"/><circle cx="482" cy="322" r="1.3"/><circle cx="540" cy="220" r="1.8"/><circle cx="702" cy="274" r="1.3"/><circle cx="401" cy="508" r="0.9"/><circle cx="286" cy="195" r="0.9"/><circle cx="404" cy="130" r="1.3"/><circle cx="683" cy="61" r="0.9"/><circle cx="704" cy="475" r="1.8"/><circle cx="483" cy="413" r="1.3"/><circle cx="223" cy="3" r="0.9"/><circle cx="160" cy="13" r="1.8"/><circle cx="263" cy="118" r="1.3"/><circle cx="390" cy="227" r="1.8"/><circle cx="54" cy="206" r="0.9"/><circle cx="687" cy="338" r="1.8"/><circle cx="482" cy="539" r="1.3"/><circle cx="27" cy="80" r="0.9"/><circle cx="712" cy="115" r="1.3"/><circle cx="574" cy="263" r="1.8"/><circle cx="142" cy="42" r="1.3"/><circle cx="81" cy="535" r="0.9"/><circle cx="304" cy="355" r="0.9"/><circle cx="87" cy="556" r="1.3"/><circle cx="390" cy="210" r="1.3"/><circle cx="397" cy="239" r="1.3"/><circle cx="409" cy="97" r="0.9"/><circle cx="117" cy="374" r="1.8"/><circle cx="444" cy="425" r="1.8"/><circle cx="454" cy="68" r="1.8"/><circle cx="200" cy="309" r="1.3"/><circle cx="432" cy="121" r="1.8"/><circle cx="171" cy="380" r="0.9"/><circle cx="180" cy="152" r="1.3"/><circle cx="506" cy="346" r="1.3"/><circle cx="554" cy="4" r="1.8"/><circle cx="172" cy="5" r="1.8"/><circle cx="319" cy="123" r="1.8"/><circle cx="113" cy="498" r="1.8"/><circle cx="615" cy="495" r="1.8"/><circle cx="77" cy="533" r="0.9"/><circle cx="421" cy="300" r="1.3"/><circle cx="234" cy="184" r="1.8"/><circle cx="1" cy="54" r="1.8"/><circle cx="320" cy="557" r="1.3"/><circle cx="581" cy="312" r="1.8"/><circle cx="451" cy="452" r="1.3"/><circle cx="144" cy="257" r="1.8"/><circle cx="370" cy="348" r="0.9"/><circle cx="443" cy="84" r="1.8"/><circle cx="147" cy="181" r="1.3"/><circle cx="380" cy="202" r="1.8"/><circle cx="358" cy="95" r="0.9"/><circle cx="412" cy="183" r="1.3"/><circle cx="669" cy="380" r="1.3"/><circle cx="178" cy="307" r="0.9"/><circle cx="618" cy="20" r="1.8"/><circle cx="90" cy="367" r="0.9"/><circle cx="162" cy="186" r="1.8"/><circle cx="507" cy="587" r="0.9"/><circle cx="119" cy="176" r="1.8"/><circle cx="490" cy="227" r="1.8"/><circle cx="676" cy="310" r="1.8"/><circle cx="415" cy="243" r="1.3"/><circle cx="720" cy="226" r="1.3"/><circle cx="376" cy="235" r="1.8"/><circle cx="334" cy="550" r="1.8"/><circle cx="542" cy="462" r="1.3"/><circle cx="518" cy="410" r="1.3"/><circle cx="290" cy="448" r="1.3"/><circle cx="602" cy="13" r="1.3"/><circle cx="188" cy="553" r="1.3"/><circle cx="709" cy="574" r="1.8"/><circle cx="373" cy="413" r="1.3"/><circle cx="638" cy="28" r="0.9"/><circle cx="523" cy="69" r="1.3"/><circle cx="645" cy="355" r="1.8"/><circle cx="319" cy="93" r="1.3"/><circle cx="495" cy="227" r="1.8"/><circle cx="488" cy="67" r="0.9"/><circle cx="244" cy="70" r="1.3"/><circle cx="135" cy="48" r="0.9"/><circle cx="407" cy="595" r="1.8"/><circle cx="635" cy="560" r="1.8"/><circle cx="551" cy="268" r="0.9"/><circle cx="536" cy="251" r="0.9"/><circle cx="99" cy="210" r="0.9"/><circle cx="324" cy="83" r="0.9"/><circle cx="277" cy="62" r="1.8"/><circle cx="295" cy="176" r="1.8"/><circle cx="152" cy="424" r="0.9"/><circle cx="83" cy="573" r="1.3"/><circle cx="710" cy="2" r="1.8"/><circle cx="565" cy="159" r="1.8"/><circle cx="421" cy="157" r="0.9"/><circle cx="305" cy="495" r="1.8"/><circle cx="69" cy="384" r="0.9"/><circle cx="167" cy="262" r="1.8"/><circle cx="400" cy="550" r="1.8"/><circle cx="310" cy="410" r="1.3"/><circle cx="174" cy="396" r="0.9"/><circle cx="433" cy="28" r="1.3"/><circle cx="692" cy="19" r="1.3"/><circle cx="156" cy="87" r="0.9"/><circle cx="118" cy="15" r="0.9"/><circle cx="236" cy="566" r="0.9"/><circle cx="488" cy="545" r="0.9"/><circle cx="463" cy="388" r="1.3"/><circle cx="176" cy="543" r="1.8"/><circle cx="192" cy="109" r="1.3"/><circle cx="634" cy="365" r="1.3"/><circle cx="662" cy="423" r="1.8"/><circle cx="38" cy="217" r="1.3"/><circle cx="592" cy="314" r="1.3"/><circle cx="640" cy="347" r="0.9"/><circle cx="241" cy="323" r="0.9"/><circle cx="674" cy="39" r="1.8"/><circle cx="330" cy="539" r="1.3"/><circle cx="361" cy="83" r="0.9"/><circle cx="44" cy="510" r="1.8"/><circle cx="558" cy="255" r="0.9"/><circle cx="205" cy="73" r="1.3"/><circle cx="616" cy="141" r="1.8"/><circle cx="315" cy="119" r="1.8"/><circle cx="521" cy="0" r="0.9"/><circle cx="231" cy="280" r="1.8"/><circle cx="18" cy="35" r="0.9"/><circle cx="489" cy="148" r="0.9"/><circle cx="368" cy="255" r="1.8"/><circle cx="353" cy="305" r="1.3"/><circle cx="647" cy="412" r="0.9"/><circle cx="177" cy="422" r="1.3"/><circle cx="65" cy="522" r="1.8"/><circle cx="305" cy="573" r="1.8"/><circle cx="289" cy="212" r="1.8"/><circle cx="720" cy="447" r="1.3"/><circle cx="179" cy="219" r="0.9"/><circle cx="490" cy="447" r="1.3"/><circle cx="339" cy="416" r="1.8"/><circle cx="419" cy="328" r="1.8"/></g>
+<path d="M-20 508 740 420v66L-20 576z" fill="#e9e9e4"/><path d="M60 498l70-8 12 60-70 9zM330 466l22-2 6 28-24 3zM560 440l60-7 8 60-58 7z" fill="#4a4d52" opacity=".35"/>
+<path d="M455 -10l28 80-22 52 40 70-14 46" fill="none" stroke="#35383c" stroke-width="4"/>
+
+<g class="thing" transform="rotate(-11 200 210)"><path d="M112 100l14 8 14-8 14 8 14-8 14 8 14-8 14 8 14-8 14 8 14-8 14 8 12-8 -7 62 9 58-10 60 8 56-12-7-14 7-14-7-14 7-14-7-14 7-14-7-14 7-14-7-14 7-14-7-12 7 9-62-10-56 11-60z" fill="#ff8a1f"/><path d="M107 162c60 22 110-10 170 8l2 40c-60-20-110 18-174-4z" fill="#fff3dc"/><path d="M118 116h152M112 324h160" stroke="#d96a08" stroke-width="3"/><path d="M134 118l22 60-16 60 20 80M250 116l-18 70 16 50-14 86" fill="none" stroke="#e67410" stroke-width="5"/><text x="192" y="198" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="25" fill="#b13c00">CHATPATA</text><g fill="#ffd35c" stroke="#e0a020" stroke-width="2"><ellipse cx="172" cy="262" rx="34" ry="22" transform="rotate(-18 172 262)"/><ellipse cx="212" cy="278" rx="32" ry="20" transform="rotate(14 212 278)"/></g></g>
+<g class="thing" transform="rotate(31 530 190)"><path d="M404 176h-22v28h22z" fill="#2f7de0"/><path d="M404 178c22 0 26-22 50-22h176c18 0 24 8 24 34s-6 34-24 34H454c-24 0-28-22-50-22z" fill="#cfe6f5" stroke="#9fc4dc" stroke-width="2"/><path d="M482 156h84v68h-84z" fill="#2f7de0"/><path d="M590 158v64M608 158v64M626 160v60M464 160v60" stroke="#9fc4dc" stroke-width="3"/><path d="M430 172c10-6 16-9 30-9h170" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/><text x="524" y="198" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="20" fill="#fff">HIMJAL</text></g>
+<g class="thing" transform="rotate(68 330 440)"><path d="M288 392h84l-11 104h-62z" fill="#f7f6f2"/><path d="M291 420h78l-4 40h-70z" fill="#b5522b"/><rect x="282" y="382" width="96" height="14" rx="6" fill="#fff"/><path d="M299 484h62" stroke="#d8d6ce" stroke-width="3"/></g>
+<g fill="none" stroke="#ffb02e" stroke-width="5"><path d="M84 98V72h26M304 72h26v26M330 328v26h-26M110 354h-26v-26"/><path d="M386 116V90h26M634 90h26v26M660 260v26h-26M412 286h-26v-26"/><path d="M256 398V372h26M378 372h26v26M404 482v26h-26M282 508h-26v-26"/></g>
+<g font-family="Figtree,sans-serif"><g transform="translate(84 14)"><rect width="212" height="56" rx="6" fill="#fff"/><text x="14" y="24" font-weight="600" font-size="18" fill="#111">Chatpata Chips</text><text x="14" y="44" font-size="15.5" fill="#4b4f55">Layered plastic packet</text></g><g transform="translate(456 298)"><rect width="204" height="56" rx="6" fill="#fff"/><text x="14" y="24" font-weight="600" font-size="18" fill="#111">Himjal</text><text x="14" y="44" font-size="15.5" fill="#4b4f55">Plastic bottle, recyclable</text></g><g transform="translate(420 412)"><rect width="186" height="56" rx="6" fill="#fff"/><text x="14" y="24" font-weight="600" font-size="18" fill="#111">Brand not clear</text><text x="14" y="44" font-size="15.5" fill="#4b4f55">Paper cup</text></g></g></svg><span class="tap">Tap to add your photo</span></span>
+    </label>
+    <p class="hint" id="fileHelp">Go close, so the printing is readable. Please keep people out of the photo.</p>
+  </div>
+</form>
+
+<section id="khata" class="wrap" aria-labelledby="h-khata">
+  <div class="head">
+    <h2 id="h-khata" tabindex="-1">Your khata</h2>
+    <div class="tools" id="tools">
+      <label for="area">Area</label>
+      <select id="area"></select>
+      <button type="button" class="plain" id="export">Download report</button>
+      <button type="button" class="plain" id="clear">Clear khata</button>
+    </div>
+  </div>
+  <p class="sample" id="sampleBar" hidden>This is a sample khata with made-up brands. <button type="button" class="link" id="endSample">Go back to yours</button></p>
+  <p class="sum" id="summary"></p>
+  <div id="empty" class="empty">
+    <p>Your khata is empty. Check your first photo to start it.</p>
+    <button type="button" class="plain" id="sample">See a sample khata</button>
+  </div>
+  <table id="ledger">
+    <thead><tr><th scope="col">Item</th><th scope="col">Made of</th><th scope="col">Recyclable</th><th scope="col">Where and when</th><th scope="col">Is this right?</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <button type="button" class="plain" id="more" hidden></button>
 </section>
 
-<section class="book">
-<h2>Everything checked so far</h2>
-<div class="scroll"><table><thead><tr><th></th><th>Date</th><th>Brand</th><th>What it is</th><th>Made of</th><th>Can it be recycled?</th><th>How sure are we?</th><th>Area</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="row" style="margin-top:12px"><button id="demo" class="alt" type="button">See an example</button><button id="clear" class="alt" type="button">Clear list</button></div>
+<section id="brands" class="wrap split" aria-labelledby="h-brands">
+  <div>
+    <h2 id="h-brands">Whose packaging turns up most</h2>
+    <ol id="tally"></ol>
+    <p class="hint" id="tallyNote"></p>
+  </div>
+  <div>
+    <h2 class="small">What it is made of</h2>
+    <dl id="materials"></dl>
+  </div>
 </section>
 
-<section class="book">
-<h2>Whose packaging is lying around the most?</h2>
-<div class="row" style="margin-bottom:12px"><label>Area: <select id="wardFilter"><option value="">All areas</option></select></label></div>
-<div class="kpis"><div class="kpi"><b id="kItems">0</b>pieces of litter found</div><div class="kpi"><b id="kBrands">0</b>brands spotted</div><div class="kpi"><b id="kRec">0%</b>can be recycled</div><div class="kpi"><b id="kRev">0</b>need a second look</div></div>
-<div id="board"></div>
-<div id="mat"></div>
-<p class="note">Brands are only counted when we are fairly sure. Anything we are not sure about is marked “needs a check” and left out of the ranking.</p>
+<section id="about" class="about">
+  <div class="wrap split">
+    <div>
+      <h2>How it works</h2>
+      <p>Your browser shrinks the photo and sends it to Google's Gemini model, which lists up to eight pieces of packaging it can see. For each one it gives a brand, a material and how sure it is.</p>
+      <p>Anything under 60% sure stays out of the brand count until you check it. When you confirm or fix an entry, the khata keeps the first reading too, so you can see how often the AI gets it right.</p>
+      <p id="accuracy" class="acc"></p>
+    </div>
+    <div>
+      <h2>Before you rely on it</h2>
+      <p>The AI misreads torn, dirty and faded packets. Treat a khata as a first count, not as proof. A brand on the list means its packet was found there, not that the company dropped it.</p>
+      <p>India's Extended Producer Responsibility rules make companies answerable for their plastic packaging. A count like this shows what is ending up on the street instead of being collected.</p>
+      <h2 class="small">Your data</h2>
+      <p>KachraKhata doesn't store your photo, but it does go to Google to be read. Your khata, with a tiny preview of each photo, stays in this browser. If you use your location, it is rounded to about 100 metres and sent to OpenStreetMap to find the area name.</p>
+    </div>
+  </div>
 </section>
+</main>
 
-<section class="book">
-<h2>Share what you found</h2>
-<p style="margin:0 0 12px">Download a simple report (opens in Excel or Google Sheets) to share with your municipal office, school, RWA or an NGO.</p>
-<button id="exp" type="button">Download report</button> <span id="expmsg" class="note"></span>
-</section>
+<footer class="wrap">
+  <p>Built by Aarush Jha, IIT Kharagpur</p>
+  <p><a href="https://github.com/SpectralAside05/KachraKhata">Code on GitHub</a> <a href="https://www.linkedin.com/in/aarushjha-1312ap">LinkedIn</a> <a href="https://www.openstreetmap.org/copyright">Area names © OpenStreetMap contributors</a></p>
+</footer>
 
-<p class="note">Example entries are demo data, not real findings. Your photos are sent to Google's AI (Gemini) to be read and are not stored by this app; your list stays in your own browser. Please don't photograph people. The ranking shows what litter was found, not blame on any company.</p>
-<p class="note"><b>KachraKhata</b> · built by Aarush Jha</p>
-</div>
-
-<script>
-(function(){
-var entries=[],file=null,geo=null,sample=null;
-var $=function(i){return document.getElementById(i)};
-try{var s=localStorage.getItem("kk_entries");if(s)entries=JSON.parse(s)||[]}catch(e){}
-function save(){try{localStorage.setItem("kk_entries",JSON.stringify(entries))}catch(e){}}
-function thumb(f){return new Promise(function(res){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),k=64/Math.max(im.width,im.height);c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.6))};im.onerror=function(){res('')};im.src=URL.createObjectURL(f)})}
-function analyze(f){return new Promise(function(res,rej){var im=new Image();im.onload=async function(){try{var k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var b64=c.toDataURL('image/jpeg',.8).split(',')[1];var r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:b64})});var j=await r.json();if(!r.ok)throw new Error(j.error||('HTTP '+r.status));res(j)}catch(e){rej(e)}};im.onerror=function(){rej(new Error('Unreadable image'))};im.src=URL.createObjectURL(f)})}
-function esc(t){var d=document.createElement("div");d.textContent=t==null?"":String(t);return d.innerHTML}
-function norm(b){b=(b||"Unidentified").trim();return b.toLowerCase()==="unknown"?"Unidentified":b}
-
-var MAT={"PET":"Plastic bottle (PET)","HDPE":"Hard plastic (HDPE)","multilayer sachet":"Thin layered plastic packet","PP":"Hard plastic (PP)","glass":"Glass","aluminium":"Metal can or foil","paper/cardboard":"Paper or cardboard","other plastic":"Other plastic","organic":"Food or organic waste","other":"Other"};
-function mat(m){return MAT[m]||m||"Other"}
-function nice(b){return b==="Unidentified"?"Brand not clear":b}
-function sure(c){return c>=.8?'<span class="ok">Sure</span>':c>=.6?'Fairly sure':'<span class="rv">Not sure, needs a check</span>'}
-function tip(e){return e.recyclable?"Can be recycled. Keep it dry and clean and give it to your dry-waste collector or kabadiwala.":"Hard to recycle. Put it in the dry-waste bin. Please don't burn it."}
-function showResult(items){
- $("result").innerHTML=items.length?'<h3 class="rh">Here is what we found</h3>'+items.map(function(e){return '<div class="rc '+(e.recyclable?'g':'r')+'"><b>'+esc(nice(e.brand))+'</b> · '+esc(e.item)+'<div class="sub">Made of: '+esc(mat(e.material))+' · '+sure(e.confidence)+'</div><div class="tip">'+(e.recyclable?'♻️ ':'🚫 ')+esc(tip(e))+'</div></div>'}).join(""):'<p class="note">We could not spot any litter in this photo. Try a closer, clearer photo.</p>';
-}
-function render(){
- var wards=[];entries.forEach(function(e){if(e.ward&&wards.indexOf(e.ward)<0)wards.push(e.ward)});
- var wf=$("wardFilter"),cur=wf.value;
- wf.innerHTML='<option value="">All areas</option>'+wards.map(function(w){return '<option>'+esc(w)+'</option>'}).join("");
- wf.value=wards.indexOf(cur)>=0?cur:"";
- var list=entries.filter(function(e){return !wf.value||e.ward===wf.value});
- $("rows").innerHTML=entries.length?entries.slice().reverse().map(function(e){
-  return '<tr><td>'+(e.th?'<img src="'+e.th+'" width="40" alt="" style="border-radius:8px;display:block">':'')+'</td><td>'+new Date(e.t).toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</td><td><b>'+esc(nice(e.brand))+'</b>'+(e.s?' <span class="stamp" style="font-size:10px">example</span>':'')+'</td><td>'+esc(e.item)+'</td><td>'+esc(mat(e.material))+'</td><td class="'+(e.recyclable?'ok':'no')+'">'+(e.recyclable?'Yes':'No')+'</td><td>'+sure(e.confidence)+'</td><td>'+esc(e.ward||'–')+'</td></tr>'}).join(""):'<tr><td colspan="8" class="note">Nothing here yet. Check a photo above, or tap “See an example”.</td></tr>';
- var good=list.filter(function(e){return e.confidence>=.6}),counts={},mats={};
- good.forEach(function(e){var b=norm(e.brand);counts[b]=(counts[b]||0)+1});
- list.forEach(function(e){var k=mat(e.material);mats[k]=(mats[k]||0)+1});
- var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).slice(0,8),max=top.length?counts[top[0]]:1;
- $("board").innerHTML=top.length?top.map(function(b,i){return '<div class="lb"><span>'+(i+1)+'. '+esc(nice(b))+'</span><div class="bar" style="width:'+Math.round(counts[b]/max*100)+'%"></div><b>'+counts[b]+'</b></div>'}).join(""):'<p class="note">The ranking appears here after you check a photo.</p>';
- $("mat").innerHTML=Object.keys(mats).length?'<p class="note" style="margin-top:12px">What the litter is made of: '+Object.keys(mats).map(function(k){return esc(k)+' ('+mats[k]+')'}).join(' · ')+'</p>':'';
- $("kItems").textContent=list.length;$("kBrands").textContent=Object.keys(counts).filter(function(b){return b!=="Unidentified"}).length;
- $("kRec").textContent=list.length?Math.round(list.filter(function(e){return e.recyclable}).length/list.length*100)+"%":"0%";
- $("kRev").textContent=list.filter(function(e){return e.confidence<.6}).length;
- $("exp").disabled=!list.length;
-}
-
-$("file").addEventListener("change",function(){
- file=this.files[0]||null;$("result").innerHTML="";
- if(file){var p=$("preview");p.src=URL.createObjectURL(file);p.style.display="block";$("go").disabled=!sample}
-});
-$("geo").addEventListener("click",function(){
- var st=$("status");
- if(!navigator.geolocation){st.textContent="Your browser can't share your location. Please type the area name.";return}
- st.textContent="Finding where you are…";
- navigator.geolocation.getCurrentPosition(async function(p){
-  geo={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};
-  st.textContent="Almost there, finding the area name…";
-  try{
-   var r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language=en&lat="+geo.lat+"&lon="+geo.lng);
-   var j=await r.json(),a=j.address||{};
-   var area=a.neighbourhood||a.suburb||a.quarter||a.village||a.city_district||"";
-   var city=a.city||a.town||a.county||a.state_district||"";
-   var name=[area,city].filter(Boolean).join(", ")||(j.display_name||"").split(",").slice(0,2).join(",").trim();
-   if(!name)throw 0;
-   $("ward").value=name;st.textContent="Area set to "+name+". You can change it if it looks wrong.";
-  }catch(e){$("ward").value=geo.lat+", "+geo.lng;st.textContent="We found your location but not the area name. Please type the area name."}
- },function(err){
-  st.textContent=err&&err.code===1?"Location is blocked. Allow location for this site (tap the lock icon near the web address), or just type the area name.":"Could not get your location. Please type the area name."
- },{timeout:10000});
-});
-
-$("go").addEventListener("click",async function(){
- if(!file||!sample)return;
- var btn=this;btn.disabled=true;$("status").textContent="Checking your photo… this can take up to a minute. Please wait.";
- try{
-  var th=await thumb(file);
-  var r=await analyze(file);
-  var arr=(r&&r.items)||[],added=[];
-  arr.forEach(function(it){var en={brand:norm(it.brand),item:it.item||"item",material:it.material||"other",recyclable:!!it.recyclable,confidence:Math.max(0,Math.min(1,+it.confidence||0)),ward:$("ward").value.trim(),geo:geo,t:Date.now(),th:th};entries.push(en);added.push(en)});
-  save();render();showResult(added);
-  $("status").textContent=added.length?"Done! Your results are below.":""
- }catch(e){$("status").textContent="Sorry, we could not check this photo ("+(e&&e.message||"error")+"). Please try again, or use a clearer photo."}
- btn.disabled=false;
-});
-
-$("demo").addEventListener("click",function(){
- var W=["Gole Bazar","Tech Market","Hijli","Station Road","Malancha Road"],D=86400000;
- var d=[["Lay's","chips wrapper","multilayer sachet",0,.93,0,1],["Lay's","chips wrapper","multilayer sachet",0,.9,0,1],["Kurkure","snack packet","multilayer sachet",0,.88,0,1],["Bisleri","water bottle","PET",1,.95,0,2],["Haldiram's","namkeen packet","multilayer sachet",0,.86,0,2],["Parle-G","biscuit wrapper","multilayer sachet",0,.84,1,2],["Maaza","juice bottle","PET",1,.8,1,3],["Lay's","chips wrapper","multilayer sachet",0,.91,1,3],["Bisleri","water bottle","PET",1,.92,1,3],["Coca-Cola","soft drink bottle","PET",1,.9,1,4],["Unidentified","plastic fragment","other plastic",0,.35,2,4],["Amul","milk pouch","other plastic",0,.78,2,4],["Kurkure","snack packet","multilayer sachet",0,.87,2,5],["Frooti","tetra pak carton","paper/cardboard",0,.82,2,5],["Britannia","biscuit wrapper","multilayer sachet",0,.83,3,5],["Bisleri","water bottle","PET",1,.94,3,6],["Lay's","chips wrapper","multilayer sachet",0,.92,3,6],["Pepsi","soft drink bottle","PET",1,.89,3,6],["Haldiram's","namkeen packet","multilayer sachet",0,.85,4,7],["Unidentified","sachet fragment","multilayer sachet",0,.41,4,7],["Parle-G","biscuit wrapper","multilayer sachet",0,.8,4,7],["Kurkure","snack packet","multilayer sachet",0,.9,4,7]];
- d.forEach(function(x){entries.push({brand:x[0],item:x[1],material:x[2],recyclable:!!x[3],confidence:x[4],ward:W[x[5]],t:Date.now()-x[6]*D,s:1})});
- save();render();
-});
-$("clear").addEventListener("click",function(){entries=[];save();render()});
-$("wardFilter").addEventListener("change",render);
-
-$("exp").addEventListener("click",async function(){
- var w=$("wardFilter").value,list=entries.filter(function(e){return !w||e.ward===w});
- var csv="Brand,What it is,Made of,Recyclable,Confidence (0-1),Area,Latitude,Longitude\n"+list.map(function(e){return [e.brand,e.item,e.material,e.recyclable?"yes":"no",e.confidence,e.ward||"",e.geo?e.geo.lat:"",e.geo?e.geo.lng:""].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
- var counts={};list.filter(function(e){return e.confidence>=.6}).forEach(function(e){counts[e.brand]=(counts[e.brand]||0)+1});
- var hasS=list.some(function(e){return e.s});
- var sum=(hasS?"NOTE: includes illustrative SAMPLE entries, not field evidence.\n":"")+"KachraKhata litter report ("+(w||"all wards")+")\nItems logged: "+list.length+"\nTop brands: "+Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).slice(0,5).map(function(b){return b+" ("+counts[b]+")"}).join(", ")+"\nNote: AI-assisted audit; reads under 60% confidence excluded from brand counts and flagged for human review.\n\n";
- try{var bl=new Blob([sum+csv],{type:"text/csv"}),u=URL.createObjectURL(bl),l=document.createElement("a");l.href=u;l.download="kachrakhata-epr-report.csv";document.body.appendChild(l);l.click();l.remove();$("expmsg").textContent="Report downloaded."}catch(e){$("expmsg").textContent="Download failed.";}
-});
-
-render();
-sample=true;if(file)$("go").disabled=false;
-})();
-</script>
+<dialog id="editor" aria-labelledby="h-edit">
+  <form method="dialog" id="editForm">
+    <h2 id="h-edit" class="small">Fix this entry</h2>
+    <label for="eBrand">Brand</label><input id="eBrand" maxlength="60" placeholder="Leave empty if you can't tell">
+    <label for="eItem">Item</label><input id="eItem" maxlength="80" required>
+    <label for="eMat">Made of</label><select id="eMat"></select>
+    <label class="tick"><input type="checkbox" id="eRec"> It can be recycled</label>
+    <div class="row"><button type="submit" class="go" value="save">Save entry</button><button type="button" class="plain" id="eCancel">Cancel</button><button type="button" class="link" id="eDelete">Delete entry</button></div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="h-conf">
+  <form method="dialog"><h2 id="h-conf" class="small">Clear your khata?</h2><p>This deletes every entry in this browser. Download a report first if you want to keep them.</p>
+  <div class="row"><button class="go" value="yes">Clear khata</button><button class="plain" value="no">Keep it</button></div></form>
+</dialog>
+<noscript><p class="wrap">KachraKhata needs JavaScript to read photos.</p></noscript>
 </body>
 </html>

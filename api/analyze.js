@@ -14,6 +14,7 @@ module.exports = async (req, res) => {
   if (recent.length >= 6) return res.status(429).json({ error: "Too many photos at once. Wait a minute and retry." });
   recent.push(now);
   hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear(); // keep memory small on a long-running server
 
   const { image } = req.body || {};
   if (typeof image !== "string" || image.length < 100 || image.length > 3500000) {
@@ -40,7 +41,8 @@ module.exports = async (req, res) => {
         const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
         const text = parts.map(p => p.text || "").join("");
         const parsed = JSON.parse(text.replace(/```json|```/g, "").trim());
-        return res.status(200).json({ items: Array.isArray(parsed.items) ? parsed.items.slice(0, 8) : [] });
+        const items = Array.isArray(parsed) ? parsed : parsed.items;
+        return res.status(200).json({ items: Array.isArray(items) ? items.slice(0, 8) : [] });
       }
     } catch (e) {
       lastStatus = lastStatus || 500;

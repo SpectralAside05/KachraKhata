@@ -21,14 +21,16 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: "Invalid or too large image" });
   }
 
-  // Try the main model first, then fall back to others if it is busy or unavailable.
-  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"])];
+  // Fastest model first. If one is busy or takes over 18 seconds, move to the next,
+  // so all three tries fit inside the 60 second limit in vercel.json.
+  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"])].slice(0, 3);
   let lastStatus = 0;
 
   for (let i = 0; i < models.length; i++) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${models[i]}:generateContent`, {
         method: "POST",
+        signal: AbortSignal.timeout(18000),
         headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           contents: [{ parts: [{ inline_data: { mime_type: "image/jpeg", data: image } }, { text: PROMPT }] }],

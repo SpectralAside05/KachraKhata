@@ -1,7 +1,7 @@
-@font-face{font-family:Sora;src:url(fonts/sora-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:Sora;src:url(fonts/sora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Figtree;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Figtree;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Sora;src:url(sora-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Sora;src:url(sora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{--bg:#fff;--panel:#f1f2f4;--text:#111214;--soft:#555a62;--rule:#d9dce1;--edge:#7c828c;--accent:#ffb02e;--accent-2:#f29a00;--bad:#b3261e;color-scheme:light}
 :root[data-theme=dark]{--bg:#0c0d0f;--panel:#17191c;--text:#f4f5f6;--soft:#a9afb8;--rule:#2c3036;--edge:#767d88;--accent-2:#ffc45f;--bad:#ff9d94;color-scheme:dark}
 *{box-sizing:border-box}
